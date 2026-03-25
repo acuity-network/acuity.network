@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 
-zola build
-rsync -avhP --stats --del public/ jbrown@acuity.network:acuity.network
+set -e
+
+bun run build
+rsync -avhP --stats --del build/ jbrown@acuity.network:acuity.network

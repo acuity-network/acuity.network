@@ -10,37 +10,57 @@
 {% import 'macros/docs-navigation.html' as macros_navigation -%}
 {% import 'macros/docs-toc.html' as macros_toc -%}
 <!DOCTYPE html>
-<html lang="{{ config.extra.language_code | default(value="en-US") }}">
+<html lang="{{ config.extra.language_code | default(value=" en-US") }}">
+
 <head>
-<meta charset="utf-8">
-<meta http-equiv="x-ua-compatible" content="ie=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{ macros_head::resource() }}
-{{ macros_head::stylesheet() }}
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  {{ macros_head::resource() }}
+  {{ macros_head::stylesheet() }}
 
-{% block seo %}
+  {% block seo %}
   {% if config.extra.title_separator %}
-    {% set title_separator = " " ~ config.extra.title_separator ~ " " %}
+  {% set title_separator = " " ~ config.extra.title_separator ~ " " %}
   {% else %}
-    {% set title_separator = " | " %}
+  {% set title_separator = " | " %}
   {% endif %}
-{% endblock seo %}
+  {% endblock seo %}
 
-{{ macros_head::favicons() }}
-{% block math %}{{ macros_math::math() }}{% endblock math %}
+  {{ macros_head::favicons() }}
+  {% block math %}{{ macros_math::math() }}{% endblock math %}
 </head>
 {% block body %}{% set page_class="home" %}{% endblock body %}
+
 <body class="{{ page_class }}">
+  <script>
+    (function () {
+      // 1. Check local storage
+      const storageTheme = localStorage.getItem('theme');
+
+      // 2. Check system preference
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+      // 3. Determine the theme to apply
+      const theme = storageTheme || systemTheme;
+
+      // 4. Apply the class immediately
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   {% block header %}
-    {{ macros_header::header(current_section="/") }}
+  {{ macros_header::header(current_section="/") }}
   {% endblock header %}
 
   {% block content %}{% endblock content %}
 
   {% block footer %}
-    {{ macros_footer::footer() }}
+  {{ macros_footer::footer() }}
   {% endblock footer %}
 
-  {{ macros_js::javascript() }}  
+  {{ macros_js::javascript() }}
 </body>
+
 </html>
