@@ -11,7 +11,7 @@ serve:
 
 deploy:
 	zola build
-	rsync -avhP --stats --del public/ index.acuity.network:index.acuity.network
+	rsync -avhP --stats --del public/ acuity.network:acuity.network
 
 clean:
 	rm -rf public
