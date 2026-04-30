@@ -1,19 +1,13 @@
-#acuity-animation {
-  transition-property: transform;
-  transition-duration: 1s;
-  animation-name: rotate;
-  animation-duration: 40s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  margin-bottom: 20px;
+.lead {
+  color: rgb(222, 226, 230);
 }
 
-@keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
+.blog-header p small,
+.card-body p small {
+  color: rgb(222, 226, 230);
+}
 
-  to {
-    transform: rotate(360deg);
-  }
+.blog-header p small a,
+.card-body p small a {
+  color: rgb(222, 226, 230);
 }
