@@ -1,6 +1,3 @@
-/* @import custom styles */
-@import "custom.scss";
-
 /** Import Bootstrap functions */
 @import "bootstrap/scss/functions";
 
@@ -31,3 +28,6 @@
 @import "layouts/pages";
 @import "layouts/posts";
 @import "layouts/sidebar";
+
+/* @import custom styles */
+@import "custom.scss";
