@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://acuity.network/main.css">
+
+
+
+  
+  
+  
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+  
+
+
+	
+
+
+	
+
+<title>Architectural changes to Acuity Atomic Swap DEX | Acuity</title>
+<meta name="description" content="The Acuity DEX has been making a huge amount of progress towards launching an MVP, as can be seen from recent videos.">
+<link rel="canonical" href="https://acuity.network/blog/dex-architectural-changes/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="Architectural changes to Acuity Atomic Swap DEX">
+  <meta name="twitter:description" content="The Acuity DEX has been making a huge amount of progress towards launching an MVP, as can be seen from recent videos.">
+  <meta name="twitter:site" content="@acuity_network">
+  <meta name="twitter:creator" content="@acuity_network">
+  
+  <meta property="og:title" content="Architectural changes to Acuity Atomic Swap DEX">
+  <meta property="og:description" content="The Acuity DEX has been making a huge amount of progress towards launching an MVP, as can be seen from recent videos.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acuity.network/blog/dex-architectural-changes/">
+
+  
+
+  <meta property="og:updated_time" content="">
+  <meta property="og:site_name" content="Architectural changes to Acuity Atomic Swap DEX">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "/blog/dex-architectural-changes/"
+      },
+      "headline": "Architectural changes to Acuity Atomic Swap DEX",
+      "image": ,
+      "datePublished": "2022-02-06",
+      "dateModified": "",
+      "author": {
+        "@type": "Organization",
+        "name": "Architectural changes to Acuity Atomic Swap DEX"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Architectural changes to Acuity Atomic Swap DEX",
+        
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://acuity.network"
+        }
+        
+      },
+      "description": "The Acuity DEX has been making a huge amount of progress towards launching an MVP, as can be seen from recent videos."
+    }
+    </script>
+  
+
+
+
+
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://acuity.network/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Blog",
+            "item": "https://acuity.network/blog/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Dex Architectural Changes",
+            "item": "https://acuity.network/blog/dex-architectural-changes/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+
+  
+  <meta name="theme-color" content="#111">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="https://acuity.network/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://acuity.network/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://acuity.network/favicon-16x16.png">
+  <link rel="manifest" href="https://acuity.network/site.webmanifest" crossorigin>
+
+
+  
+
+</head>
+
+  
+
+<body class="dark blog single">
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://acuity.network/">Acuity</a>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://twitter.com/bluedroplet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg><span class="ms-2 visually-hidden">Twitter</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/acuity-network"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+				
+				
+					
+						<li class="nav-item">
+							<a class="nav-link" href="https://acuity.network/docs/getting-started/introduction/">Docs</a>
+						</li>
+					
+						<li class="nav-item blog active">
+							<a class="nav-link" href="https://acuity.network/blog/">Blog</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-10 col-xxl-8">
+        <article>
+          <div class="blog-header">
+            <h1>Architectural changes to Acuity Atomic Swap DEX</h1>
+            
+
+
+<p><small>Posted February  6, 2022 by <a class="stretched-link position-relative" href="https://acuity.network/authors/jonathan-brown/">Jonathan Brown</a>&nbsp;&hyphen;&nbsp;<strong>3&nbsp;min read</strong></small></p>
+
+          </div>
+          
+          <p>The Acuity DEX has been making a huge amount of progress towards launching an MVP, as can be seen from recent <a target="_blank" href="https://www.youtube.com/channel/UCkvRVEWnTPWWYJQqPbYwyiw/videos">videos</a>.</p>
+<p>A major goal in the design of the exchange has been to make it as autonomous as possible with all of the critical functionality written in <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-solidity">smart contracts</a> and Substrate <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-pallet">pallets</a>. This has had to be balanced against other concerns such as transaction fees. To this end it was decided to have an <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-off-chain">off-chain indexer</a> component written in Rust. It listens to relevent events on participating blockchains, indexes the data in a centralized database, and responds to WebSocket queries from the exchange app running in the browser.</p>
+<p>This works extremely well, although it did add a lot of complexity to the system. While the indexer is read-only and does not have any control over the exchange it is still a central point of failure.</p>
+<p>During testing it became apparent that the system could be simplified even further, removing the off-chain indexer, and reducing gas costs at the same time. This will make the Acuity DEX fully autonomous.</p>
+<h2 id="autonomous-cross-chain-trading-protocol"><a class="zola-anchor" href="#autonomous-cross-chain-trading-protocol" aria-label="Anchor link for: autonomous-cross-chain-trading-protocol">Autonomous Cross-chain Trading Protocol</a></h2>
+<p>Here's how it works:</p>
+<p>
+  <ul>
+    <li>The seller must link their ACU account to the account on the blockchain they are selling from. They do this by publishing the opposite address on both blockchains.</li>
+    <li>The seller locks up funds in the Acuity smart contract on the blockchain they are selling from. In the transaction they indicate which asset they wish to buy. The smart contract maintains a singly-linked list for each pair with the largest deposits at the top. This is an anti-spam measure. The seller can add / remove funds at any time or change the asset to be bought.</li>
+    <li>The seller then publishes their sell orders on the Acuity blockchain. Sell orders can be modified very cheaply because they are maintained in a dedicated pallet on the Acuity blockchain.</li>
+    <li>For any given pair, the front-end (hosted on IPFS) can query the selling blockchain directly and get the list of deposits. It will then query the Acuity blockchain for each of these deposits to get their sell orders. These are then sorted and presented to the user in the UI.</li>
+    <li>The buyer locks up funds to purchase from a specific sell order. The atomic swap proceeds in the same manner as the <a target="_blank" href="https://www.youtube.com/watch?v=XaHDJTpU7go">current implementation</a>.</li>
+    <li>Other than blockchain transaction fees, there is no fee to trade on Acuity DEX.</li>
+  </ul>
+</p>
+<p>Advantages over previous implementation:</p>
+<p>
+  <ul>
+    <li>No central point of failure. The whole system is fully autonomous. No one can stop you from trading.</li>
+    <li>Lower transaction fees - with the current implementation you have to pay for transactions on the selling blockchain even to change the price you wish to sell at. Now the order book is maintained in a native pallet on the Acuity blockchain.
+    <li>Publishing of sell orders on the Acuity blockchain will increase the monetary velocity of ACU.</li>
+    <li>We can launch sooner.</li>
+  </ul>
+</p>
+<p>
+  Just about any EVM-compatible blockchain will added to the exchange, including Ethereum, Optimism, Arbitrum, Ethereum Classic, Moonbeam, Avalanche and Solana. Initially only the base cryptocurrency of each blockchain will be supported. Later an improved version of the EVM smart contract will be deployed to all chains to enable cross-chain trading of all ERC20 tokens between all EVM blockchains.
+</p>
+<h2 id="staking-trading"><a class="zola-anchor" href="#staking-trading" aria-label="Anchor link for: staking-trading">Staking &amp; Trading</a></h2>
+<p>
+  <a target="_blank" href="https://polkadot.acuity.social/#/staking">Staking</a> has been re-enabled on the Acuity blockchain. Become a nominator or validator to secure the network and increase your ACU holdings.
+</p>
+<p>
+  Until the DEX launches, ACU can be traded OTC on <a target="_blank" href="https://discord.com/invite/GxD7adN">Discord</a>.
+</p>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+
+  <script type="text/javascript" src="https://acuity.network/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/js/search.js" defer></script>
+
+  
+</body>
+</html>

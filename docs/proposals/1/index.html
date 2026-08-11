@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://acuity.network/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+
+	
+
+
+	
+
+<title>Kusama Treasury Proposal: Implement pallet_content | Acuity</title>
+<meta name="description" content="AdiDoks is a Zola theme helping you build modern documentation websites, which is a port of the Hugo theme Doks for Zola.">
+<link rel="canonical" href="https://acuity.network/proposals/1/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="Kusama Treasury Proposal: Implement pallet_content">
+  <meta name="twitter:description" content="AdiDoks is a Zola theme helping you build modern documentation websites, which is a port of the Hugo theme Doks for Zola.">
+  <meta name="twitter:site" content="@acuity_network">
+  <meta name="twitter:creator" content="@acuity_network">
+  
+  <meta property="og:title" content="Kusama Treasury Proposal: Implement pallet_content">
+  <meta property="og:description" content="AdiDoks is a Zola theme helping you build modern documentation websites, which is a port of the Hugo theme Doks for Zola.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acuity.network/proposals/1/">
+
+  
+
+  <meta property="og:updated_time" content="2021-05-01T19:30:00+00:00">
+  <meta property="og:site_name" content="Kusama Treasury Proposal: Implement pallet_content">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+  
+
+
+
+
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://acuity.network/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Proposals",
+            "item": "https://acuity.network/proposals/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "1",
+            "item": "https://acuity.network/proposals/1/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  
+  <meta name="theme-color" content="#111">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="https://acuity.network/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://acuity.network/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://acuity.network/favicon-16x16.png">
+  <link rel="manifest" href="https://acuity.network/site.webmanifest" crossorigin>
+
+
+  
+
+</head>
+
+  
+
+<body class="dark docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://acuity.network/">Acuity</a>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://twitter.com/bluedroplet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg><span class="ms-2 visually-hidden">Twitter</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/acuity-network"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://acuity.network/docs/getting-started/introduction/">Docs</a>
+						</li>
+					
+						<li class="nav-item">
+							<a class="nav-link" href="https://acuity.network/blog/">Blog</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/introduction/">Introduction</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/why/">Why?</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/features/">Features</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/history/">Project History</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/regenesis/">Regenesis</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/roadmap/">Roadmap</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/getting-started/tokenomics/">Tokenomics</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Lessons Learned</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/lessons-learned/community-moderation/">Community Moderation</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/lessons-learned/index-event-log/">Index The Event Log</a></li>
+							                           
+									<li><a class="docs-link" href="https://acuity.network/docs/lessons-learned/prevent-debasement/">Prevent Debasement</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://acuity.network/proposals/1/#background">Background</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#semantic-data-as-a-first-class-citizen">Semantic data as a first class citizen</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#unstoppable-apis">Unstoppable APIs</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#permissionless-innovation">Permissionless innovation</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#timestamping">Timestamping</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#extremely-reliable">Extremely reliable</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#choose-your-own-algorithm">Choose your own algorithm</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#permanent-content">Permanent Content</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#daos">DAOs</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#original-implementation">Original Implementation</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#content-encoding">Content Encoding</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#indexing">Indexing</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#deliverables">Deliverables</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#configurable-content-storage">Configurable content storage</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#global-item-id">Global item_id</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#configurable-items">Configurable items</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#revisionable">Revisionable</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#composable">Composable</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#hierarchical">Hierarchical</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#unit-tests">Unit tests</a></li>
+  											
+  											<li><a href="https://acuity.network/proposals/1/#example-dapp">Example dapp</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#future-deliverables">Future Deliverables</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#benefit-to-kusama-ecosystem">Benefit to Kusama Ecosystem</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#point-of-contact">Point of Contact</a></li>
+  							
+  							
+  							<li><a href="https://acuity.network/proposals/1/#timeline">Timeline</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Kusama Treasury Proposal: Implement pallet_content</h1>
+        
+        <pre><code>Track: SmallSpender
+Value: 256 KSM (~4000 USD)
+</code></pre>
+<h2 id="background"><a class="zola-anchor" href="#background" aria-label="Anchor link for: background">Background</a></h2>
+<p>So far Web3 has failed to replace any major Web 2.0 platforms. They continue to become more consolidated, enshittified and homogeneous.</p>
+<p>For anyone deeply involved in blockchain technology it is obvious that YouTube, X, Reddit, Wikipedia, GitHub, web forums (like Discourse), RSS and software package managers could all be out-innovated by on-chain alternatives.</p>
+<p>They would have the following important properties:</p>
+<h4 id="semantic-data-as-a-first-class-citizen"><a class="zola-anchor" href="#semantic-data-as-a-first-class-citizen" aria-label="Anchor link for: semantic-data-as-a-first-class-citizen">Semantic data as a first class citizen</a></h4>
+<p>The <a rel="external" href="https://en.wikipedia.org/wiki/Semantic_Web">Semantic Web</a> has largely failed in its mission. The dream of composability has not happened. I would argue that this is because the semantic data is not a first class citizen on the web. The data is locked away in private databases, only accessible visually via apps, added as an afterthought to HTML, or hidden behind a paywall.</p>
+<p>On-chain content publication brings the opportunity for the data itself to be the first class citizen. Instead of every website being a <a rel="external" href="https://en.wikipedia.org/wiki/Content_management_system">CMS</a> on the periphery of the system, the Web could be replaced by an on-chain CMS.</p>
+<h4 id="unstoppable-apis"><a class="zola-anchor" href="#unstoppable-apis" aria-label="Anchor link for: unstoppable-apis">Unstoppable APIs</a></h4>
+<p>Part of the venture capital scam is to start with an open API to build a strong community and then switch it off or put it behind a paywall once the platform is successful. <a rel="external" href="https://en.wikipedia.org/wiki/Reddit_API_controversy">Reddit</a> and <a rel="external" href="https://en.wikipedia.org/wiki/Criticism_of_Twitter#API-related_issues">X</a> both did this in 2023. You used to be able to choose your app for these platforms. Now you can only use the official apps.</p>
+<p>With on-chain publication no one has the authority to disable the API. Anyone can sync the chain from scratch, query the state and index the events. This creates a market incentive to provide easy access to the chain and an index of it.</p>
+<h4 id="permissionless-innovation"><a class="zola-anchor" href="#permissionless-innovation" aria-label="Anchor link for: permissionless-innovation">Permissionless innovation</a></h4>
+<p>Every developer is extremely frustrated by the major platforms because they can't improve them. The YouTube dislike count was taken away from us. With on-chain platforms this wouldn't be possible. Developers could innovate both on-chain and off-chain without restriction.</p>
+<h4 id="timestamping"><a class="zola-anchor" href="#timestamping" aria-label="Anchor link for: timestamping">Timestamping</a></h4>
+<p>In the age of AI where anything can be faked it is becoming increasingly important to know exactly when something was published. On-chain content is irrevocably timestamped. It is proof of who said what when.</p>
+<h4 id="extremely-reliable"><a class="zola-anchor" href="#extremely-reliable" aria-label="Anchor link for: extremely-reliable">Extremely reliable</a></h4>
+<p>Centralized Web 2.0 platforms routinely go offline, both by accident and by design. With on-chain publishing this problem can largely be eliminated.</p>
+<h4 id="choose-your-own-algorithm"><a class="zola-anchor" href="#choose-your-own-algorithm" aria-label="Anchor link for: choose-your-own-algorithm">Choose your own algorithm</a></h4>
+<p>These days, everyone is criticising <a rel="external" href="https://en.wikipedia.org/wiki/Recommender_system">The Algorithm</a>. But what if developers could develop many algorithms and end-users could choose which one they want to use?</p>
+<h4 id="permanent-content"><a class="zola-anchor" href="#permanent-content" aria-label="Anchor link for: permanent-content">Permanent Content</a></h4>
+<p>A major problem with the Web is that content is being lost. It is being left up to the <a rel="external" href="https://en.wikipedia.org/wiki/Internet_Archive">Internet Archive</a> to ensure that content remains available, but this is not always successful. Content durability should be built in to the design of the Web, not added as an afterthought. With on-chain publishing and IPFS, anyone can help keep content alive in its original location.</p>
+<h4 id="daos"><a class="zola-anchor" href="#daos" aria-label="Anchor link for: daos">DAOs</a></h4>
+<p>Platforms can make decisions through on-chain governance. For example, if every open source software project had its own token, token holders could vote on many issues including when to make a new release.</p>
+<p>Content moderation could happen via an on-chain court enforcing the rules in a consistent manner.</p>
+<h2 id="original-implementation"><a class="zola-anchor" href="#original-implementation" aria-label="Anchor link for: original-implementation">Original Implementation</a></h2>
+<p>Acuity is an on-chain publishing platform being developed on Polkadot. In its previous incarnation it was called MIX and built on an EVM chain with all of the on-chain logic implemented as Solidity smart contracts. These have been archived into a <a rel="external" href="https://github.com/acuity-network/acuity-contracts/">monorepo</a>. Content was published to <a rel="external" href="https://ipfs.tech/">IPFS</a> and the content hashes stored in contract state.</p>
+<p>Demonstration videos from the original platform:</p>
+<ul>
+<li><a rel="external" href="https://www.youtube.com/watch?v=yQbcypEgGsY">overview of the original MIX browser dapp</a></li>
+<li><a rel="external" href="https://www.youtube.com/watch?v=4pxq27EeD6Q">publishing images in a feed and commenting</a></li>
+<li><a rel="external" href="https://www.youtube.com/watch?v=K_NSdHzQFdk">publishing a video</a></li>
+</ul>
+<p>The purpose of this proposal is to fund the porting of functionality from the MIX smart contracts into a Substrate pallet called pallet_content. This pallet would be available for any Substrate chain to add to their runtime. Later pallet_content could be added to Polkadot SDK.</p>
+<h2 id="content-encoding"><a class="zola-anchor" href="#content-encoding" aria-label="Anchor link for: content-encoding">Content Encoding</a></h2>
+<p>It is necessary to have a standardized data format for content stored via the pallet_content. The original MIX implementation used a system of content <a rel="external" href="https://en.wikipedia.org/wiki/Mixin">mixins</a> encoded using <a rel="external" href="https://en.wikipedia.org/wiki/Protocol_Buffers">Protobuf</a> and compressed with <a rel="external" href="https://en.wikipedia.org/wiki/Brotli">Brotli</a> (<a rel="external" href="https://acuity.network/blog/ethereum-compressed-text/">2015 blog post</a> explaining why Brotli was chosen).</p>
+<p>pallet_content will use a similar system, except it will be compressed with <a rel="external" href="https://en.wikipedia.org/wiki/Zstd">Zstandard</a> as this has now become the de facto industry standard for compressing small files.</p>
+<p>Examples of mixins are title, body, date, image, video.</p>
+<h2 id="indexing"><a class="zola-anchor" href="#indexing" aria-label="Anchor link for: indexing">Indexing</a></h2>
+<p>Because the IPFS hashes are output as events instead of state to save transaction costs, it is necessary for the dapp to have access to an indexer. This can either be in the form of a centralized backend or federated event indexer like <a rel="external" href="https://index.acuity.network/">Acuity Index</a>.</p>
+<p>Power users can always run their own indexer, but most people will not do this. This creates a market for indexer backends. An indexer can either be hardcoded to work with a specific app, or with standardized indexing, dapps will be able to choose which index to use.</p>
+<p>Index providers (being centralised) will be pressured via moral and political means to censor certain results. They will also be pressured to compete with other indexes and self-indexers. This creates a good balance of power.</p>
+<p>For example, a university could maintain their own index and block access to "bad" indexes.</p>
+<h2 id="deliverables"><a class="zola-anchor" href="#deliverables" aria-label="Anchor link for: deliverables">Deliverables</a></h2>
+<p>The primary deliverable is the porting of the <a rel="external" href="https://github.com/acuity-network/acuity-contracts/blob/master/src/acuity-item-store/AcuityItemStoreIpfsSha256.sol">AcuityItemStoreIpfsSha256</a> Solidity contract to a Substrate pallet called pallet_content.</p>
+<p>pallet_content will have the the following features:</p>
+<h4 id="configurable-content-storage"><a class="zola-anchor" href="#configurable-content-storage" aria-label="Anchor link for: configurable-content-storage">Configurable content storage</a></h4>
+<p>Each instance of the pallet_content can be configured to store content in a different way. For example, one instance could emit the content directly in the event as a string. Another instance could emit content as an IPFS hash.</p>
+<h4 id="global-item-id"><a class="zola-anchor" href="#global-item-id" aria-label="Anchor link for: global-item-id">Global item_id</a></h4>
+<p>When a content item is created a nonce needs to be supplied. The item_id is created by hashing a chain identifier, a pallet instance identifier, address of the content owner, and the nonce. For example, the nonce could be created with BIP32. This means the item_id can be known before the item is created. The pallet ensures that an item_id cannot be reused.</p>
+<p>The item_id should generally not be visible to the user.</p>
+<h4 id="configurable-items"><a class="zola-anchor" href="#configurable-items" aria-label="Anchor link for: configurable-items">Configurable items</a></h4>
+<p>Content items can have configuration flags set at creation time and optionally changed later by the owner of the item.</p>
+<p>Items can be:</p>
+<ul>
+<li>revisionable - new revisions can be published</li>
+<li>retractable - the item can be marked as retracted. Of course, revision history emitted as events cannot be removed.</li>
+<li>parent - items created later can be children of this item</li>
+<li>parent only owner - only the owner of the parent item can create a child item</li>
+</ul>
+<h4 id="revisionable"><a class="zola-anchor" href="#revisionable" aria-label="Anchor link for: revisionable">Revisionable</a></h4>
+<p>Each revision of a content item is emitted as an event. A backend or standardised indexer can collate the content revisions for each item.</p>
+<h4 id="composable"><a class="zola-anchor" href="#composable" aria-label="Anchor link for: composable">Composable</a></h4>
+<p>A problem with the existing "remark" functionality in Polkadot SDK is that it relies on only storing the content in the source extrinsic. This reduces composability because the indexer has to be maintained to be able to find the extrinsic if it has been generated in a new way, for example as part of another extrinsic.</p>
+<p>By emitting an IPFS hash as an event, content can be indexed regardless of how it is generated.</p>
+<h4 id="hierarchical"><a class="zola-anchor" href="#hierarchical" aria-label="Anchor link for: hierarchical">Hierarchical</a></h4>
+<p>When an item is created it can be attached to parent items if it has permission. This functionality will be ported from the <a rel="external" href="https://github.com/acuity-network/acuity-contracts/tree/master/src/acuity-item-dag">AcuityItemDag</a> contracts.</p>
+<p>This could be used for:</p>
+<ul>
+<li>commenting on another content item</li>
+<li>publishing content in feeds</li>
+</ul>
+<p>Only the list of parents is stored on chain. Obtaining a list of children must be done by event indexing. This is because an item can be spammed with children and the indexer can use other criteria to filter the results.</p>
+<h4 id="unit-tests"><a class="zola-anchor" href="#unit-tests" aria-label="Anchor link for: unit-tests">Unit tests</a></h4>
+<p>pallet_content will have complete test coverage.</p>
+<h4 id="example-dapp"><a class="zola-anchor" href="#example-dapp" aria-label="Anchor link for: example-dapp">Example dapp</a></h4>
+<p>A dapp will be created to demonstrate how content_pallet can be used be build a fully decentralized social media platform.</p>
+<p>Additionally, a screencast will be recorded to demonstrate the dapp.</p>
+<h2 id="future-deliverables"><a class="zola-anchor" href="#future-deliverables" aria-label="Anchor link for: future-deliverables">Future Deliverables</a></h2>
+<p>Outside the scope of this proposal the goal is for pallet_content to become part of Polkadot SDK and integrate with other pallets such as Referendum.</p>
+<p>Currently Polkadot governance portals such as Polkassembly and Subsquare have centralized referendum discussion functionality beyond what is provided on-chain. This leads to issues such as the need for comment synchronization between these two platforms.</p>
+<p>This functionality really needs to be on-chain. This is what pallet_content can provide.</p>
+<h2 id="benefit-to-kusama-ecosystem"><a class="zola-anchor" href="#benefit-to-kusama-ecosystem" aria-label="Anchor link for: benefit-to-kusama-ecosystem">Benefit to Kusama Ecosystem</a></h2>
+<p>How will pallet_content benefit Kusama?</p>
+<p>Every chain needs to publish content of one kind or another. For example, a prediction market chain needs to be able to publish what it is that is being predicted.</p>
+<p>Once pallet_content exists it will be possible to create dedicated "content parachains" that use Kusama as their relay chain. For example:</p>
+<ul>
+<li>Feeds parachain - replace X, YouTube, RSS</li>
+<li>Topics parachain - replace Reddit</li>
+<li>Forums parachain - replace Discourse</li>
+<li>Wiki parachain - replace Wikipedia</li>
+</ul>
+<h2 id="point-of-contact"><a class="zola-anchor" href="#point-of-contact" aria-label="Anchor link for: point-of-contact">Point of Contact</a></h2>
+<ul>
+<li>name: Jonathan Brown (author of the original MIX contracts and frontend)</li>
+<li>email: jbrown@acuity.network</li>
+<li>Telegram: ethernomad</li>
+<li>GitHub: ethernomad</li>
+<li>X: bluedroplet</li>
+</ul>
+<p>Jonathan has been previously funded by two (<a rel="external" href="https://github.com/w3f/Grants-Program/blob/master/applications/hybrid.md">1</a>, <a rel="external" href="https://github.com/w3f/Grants-Program/blob/master/applications/hybrid2.md">2</a>) Web3 Foundation grants and a Kusama Treasury <a rel="external" href="https://kusama.polkassembly.io/referenda/534">referenda</a>.</p>
+<h2 id="timeline"><a class="zola-anchor" href="#timeline" aria-label="Anchor link for: timeline">Timeline</a></h2>
+<p>The deliverables will be completed by the end of October 2025.</p>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+    <a class="ms-auto" href="https://acuity.network/proposals/2/">
+      <div class="card my-1">
+        <div class="card-body py-2">
+          Kusama Treasury Proposal: Implement a Kusama Forum MVP (Content Pallet v2) &rarr;
+        </div>
+      </div>
+    </a>
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+
+  <script type="text/javascript" src="https://acuity.network/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/js/search.js" defer></script>
+
+  
+</body>
+</html>

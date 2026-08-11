@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://acuity.network/main.css">
+
+
+
+  
+  
+  
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+  
+
+
+	
+
+
+	
+
+<title>Storing compressed text in Ethereum transaction logs | Acuity</title>
+<meta name="description" content="There are a lot of good reasons to store blobs of text in Ethereum. For example, a decentralized Reddit clone could store all the messages in the blockchain. These messages would be uncensorable and archived for eternity. In theory IPFS could be used, but it does not guarantee the availability of the messages unless someone is actively storing them.">
+<link rel="canonical" href="https://acuity.network/blog/ethereum-compressed-text/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="Storing compressed text in Ethereum transaction logs">
+  <meta name="twitter:description" content="There are a lot of good reasons to store blobs of text in Ethereum. For example, a decentralized Reddit clone could store all the messages in the blockchain. These messages would be uncensorable and archived for eternity. In theory IPFS could be used, but it does not guarantee the availability of the messages unless someone is actively storing them.">
+  <meta name="twitter:site" content="@acuity_network">
+  <meta name="twitter:creator" content="@acuity_network">
+  
+  <meta property="og:title" content="Storing compressed text in Ethereum transaction logs">
+  <meta property="og:description" content="There are a lot of good reasons to store blobs of text in Ethereum. For example, a decentralized Reddit clone could store all the messages in the blockchain. These messages would be uncensorable and archived for eternity. In theory IPFS could be used, but it does not guarantee the availability of the messages unless someone is actively storing them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acuity.network/blog/ethereum-compressed-text/">
+
+  
+
+  <meta property="og:updated_time" content="">
+  <meta property="og:site_name" content="Storing compressed text in Ethereum transaction logs">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "/blog/ethereum-compressed-text/"
+      },
+      "headline": "Storing compressed text in Ethereum transaction logs",
+      "image": ,
+      "datePublished": "2015-10-29",
+      "dateModified": "",
+      "author": {
+        "@type": "Organization",
+        "name": "Storing compressed text in Ethereum transaction logs"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Storing compressed text in Ethereum transaction logs",
+        
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://acuity.network"
+        }
+        
+      },
+      "description": "There are a lot of good reasons to store blobs of text in Ethereum. For example, a decentralized Reddit clone could store all the messages in the blockchain. These messages would be uncensorable and archived for eternity. In theory IPFS could be used, but it does not guarantee the availability of the messages unless someone is actively storing them."
+    }
+    </script>
+  
+
+
+
+
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://acuity.network/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Blog",
+            "item": "https://acuity.network/blog/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Ethereum Compressed Text",
+            "item": "https://acuity.network/blog/ethereum-compressed-text/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+
+  
+  <meta name="theme-color" content="#111">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="https://acuity.network/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://acuity.network/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://acuity.network/favicon-16x16.png">
+  <link rel="manifest" href="https://acuity.network/site.webmanifest" crossorigin>
+
+
+  
+
+</head>
+
+  
+
+<body class="dark blog single">
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://acuity.network/">Acuity</a>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://twitter.com/bluedroplet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg><span class="ms-2 visually-hidden">Twitter</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/acuity-network"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+				
+				
+					
+						<li class="nav-item">
+							<a class="nav-link" href="https://acuity.network/docs/getting-started/introduction/">Docs</a>
+						</li>
+					
+						<li class="nav-item blog active">
+							<a class="nav-link" href="https://acuity.network/blog/">Blog</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-10 col-xxl-8">
+        <article>
+          <div class="blog-header">
+            <h1>Storing compressed text in Ethereum transaction logs</h1>
+            
+
+
+<p><small>Posted October 29, 2015 by <a class="stretched-link position-relative" href="https://acuity.network/authors/jonathan-brown/">Jonathan Brown</a>&nbsp;&hyphen;&nbsp;<strong>4&nbsp;min read</strong></small></p>
+
+          </div>
+          
+          <p><em>Originally published on jonathanpatrick.me. <a rel="external" href="https://web.archive.org/web/20190915000510/http://jonathanpatrick.me/blog/ethereum-compressed-text">Retrieved</a> from the Wayback Machine.</em></p>
+<p>There are a lot of good reasons to store blobs of text in <a target="_blank" href="https://ethereum.org/">Ethereum</a>. For example, a decentralized Reddit clone could store all the messages in the blockchain. These messages would be uncensorable and archived for eternity. In theory <a target="_blank" href="https://ipfs.tech/">IPFS</a> could be used, but it does not guarantee the availability of the messages unless someone is actively storing them.</p>
+<p><a target="_blank" href="https://web.archive.org/web/20190915000510/https://ethereum.github.io/solidity/docs/contracts/#events">Log storage</a> is the ideal place to store text in the Ethereum blockchain. Contract state could be used, but it is more expensive and doesn't really offer any advantages. There is no reason why contract logic would need to access a blob of text. Data stored in the log can only be accessed externally, but that is fine for this use-case.</p>
+<p>It costs about 76 <a target="_blank" href="https://web.archive.org/web/20190915000510/https://ethereum.gitbooks.io/frontier-guide/content/costs.html">gas</a> for each byte in a transaction that needs to be written to the log, so it makes sense to compress the text as much as possible. Good old <a target="_blank" href="https://en.wikipedia.org/wiki/Deflate">DEFLATE</a> is still highly competitive, but a new algorithm called <a target="_blank" href="https://en.wikipedia.org/wiki/Brotli">Brotli</a> has been created by Google. In a <a target="_blank" href="https://cran.r-project.org/web/packages/brotli/vignettes/brotli-2015-09-22.pdf">paper</a> written by Google they claim:</p>
+<blockquote>
+Our results indicate that Brotli, and only Brotli out of all the benchmarked algorithms, would be a good replacement for the common use cases of the DEFLATE algorithm in all three aspects, compression ratio, compression speed, and decompression speed.
+</blockquote>
+<p>According to one of the tests in that paper, Brotli can compress 70MB of HTML at 6.9:1, whereas DEFLATE can only manage 5.5:1. Unfortunately the <a target="_blank" href="https://web.archive.org/web/20190915000510/https://github.com/devongovett/brotli.js">only JavaScript implementation of Brotli</a> has a 20 second startup time, which makes it unsuitable for use in a dapp. However, looking at the results it seems that <a target="_blank" href="https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Markov_chain_algorithm">LZMA</a> is second-best and can achieve 6.2:1. Because the text that is to be stored in the blockchain is typically not very large, the compression / decompression speed is not actually very important. There is a <a target="_blank" href="https://web.archive.org/web/20190915000510/https://github.com/nmrugg/LZMA-JS">high quality LZMA implementation available for JavaScript</a>.</p>
+<p>I tried compressing a <a target="_blank" href="https://web.archive.org/web/20190915000510/http://jonathanpatrick.me/sites/default/files/test.txt">demo document</a> with these algorithms using the highest compression parameters available for each. Note, your web browser may not render this file correctly as it does not know it is UTF-8. Here are the results:</p>
+<table style="width: auto;"><tbody><tr><th>Algorithm</th>
+<th style="text-align: right;">Size (bytes)</th>
+<th style="text-align: right;">Ratio</th>
+</tr><tr><td>Raw</td>
+<td style="text-align: right;">46,134</td>
+<td style="text-align: right;">1:1</td>
+</tr><tr><td>DEFLATE</td>
+<td style="text-align: right;">22,323</td>
+<td style="text-align: right;">2.07:1</td>
+</tr><tr><td>LZMA</td>
+<td style="text-align: right;">19,840</td>
+<td style="text-align: right;">2.33:1</td>
+</tr><tr><td>Brotli</td>
+<td style="text-align: right;">18,937</td>
+<td style="text-align: right;">2.44:1</td>
+</tr></tbody></table><p>The reason these ratios are smaller than in the paper is probably because the source file is considerably smaller.</p>
+<p>Once a better JavaScript implementation of Brotli is available I would recommend it. Brotli has a very large built-in dictionary. This means it would be even more competitive for very short texts such as those that would be stored on the blockchain.</p>
+<p>I have been developing a <a target="_blank" href="https://en.wikipedia.org/wiki/Pastebin">pastebin</a> on Ethereum called <a target="_blank" href="https://web.archive.org/web/20190915000510/https://github.com/bluedroplet/etherbin">Etherbin</a>. Currently it uses LZMA to store the document body in log storage and I have designed it to be upgradable to Brotli. Using <a target="_blank" href="https://en.wikipedia.org/wiki/Node.js">Node</a> it is very easy to interact with the contract.</p>
+<p>First of all the Node app must be initialized:</p>
+<pre><code data-lang="js">var Web3 = require(&#39;web3&#39;);
+var web3 = new Web3();
+var fs = require(&#39;fs&#39;);
+var lzma = require(&#39;lzma&#39;);
+web3.setProvider(new web3.providers.HttpProvider(&#39;http://localhost:8545&#39;));
+web3.eth.defaultAccount = web3.eth.accounts[0];
+var etherbinAbi = require(&#39;./etherbin.abi.json&#39;);
+var etherbinContract = web3.eth.contract(etherbinAbi);
+var etherbinAddress = &#39;0x783bfbc4ef5da1fa47045c6c3f5bf8f31781ecac&#39;;
+var etherbin = etherbinContract.at(etherbinAddress);&lt;/code&gt;&lt;/div&gt;
+</code></pre>
+<p>How many documents are stored in the contract can be determined as follows:</p>
+<pre><code data-lang="js">console.log(&#39;Documents stored: &#39; + etherbin.getDocumentCount().toFixed());
+</code></pre>
+<p>I published the demo document like this; I set the gas limit to 3,000,000 to ensure this large transaction would succeed.</p>
+<pre><code data-lang="js">var input = fs.readFileSync(&#39;test.txt&#39;);
+
+lzma.compress(input, 9, function(result) {
+  var buf = new Buffer(result);
+  var compressed = &#39;0x&#39; + buf.toString(&#39;hex&#39;);
+  etherbin.publishDocument(&#39;blogdemo&#39;, &#39;This is a demo for a blog post&#39;, false, &#39;category1&#39;, 0, compressed, {gas: 3000000});
+});
+</code></pre>
+<p>The <a target="_blank" href="http://etherscan.io/tx/0xb0ca4b2af7c6c0e4e7f92a9af8b98d918ab2bdbf8ce512737ec34f21f7b1ba1a">transaction</a> used 1,720,210 gas and cost 0.0860105 Ether. This is currently worth 0.074 USD. Reddit comments are typically much smaller than the 46kB published in this transaction. It should be noted that at the moment the most gas an Ethereum transaction can use is 3,141,592 but this will be increased in future.</p>
+<p>The document can be read from Etherbin like this:</p>
+<pre><code data-lang="js">var codeInfo = etherbin.getCodeInfo(&#39;blogdemo&#39;);
+
+if (!codeInfo[0]) {
+  console.log(&#39;Document not found&#39;);
+  return;
+}
+
+var id = codeInfo[1].toFixed();
+console.log(&#39;Title: &#39; + etherbin.getDocumentInfo(id)[1]);
+
+var filter = web3.eth.filter({fromBlock: 452276, toBlock: &#39;latest&#39;, address: etherbinAddress, topics: [web3.fromDecimal(id)]});
+filter.get(function(error, result) {
+  var length = parseInt(result[0].data.substr(66, 64), 16);
+  var buf = new Buffer(result[0].data.substr(130, length * 2), &#39;hex&#39;);
+  lzma.decompress(buf, function(result) {
+    console.log(new Buffer(result).toString(&#39;utf8&#39;));
+  });
+});
+</code></pre>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+
+  <script type="text/javascript" src="https://acuity.network/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/js/search.js" defer></script>
+
+  
+</body>
+</html>

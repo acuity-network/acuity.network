@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://acuity.network/main.css">
+
+
+
+  
+  
+  
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+  
+
+
+	
+
+
+	
+
+<title>DEX Pre-Launch Architectural Changes | Acuity</title>
+<meta name="description" content="It has been 21 months since then initial announcement of the Acuity DEX. While the core concept of the atomic swap has remained the same during that time, the rest of the system has been re-designed many times. This can be see both from the blog posts below and from the GitHub activity.">
+<link rel="canonical" href="https://acuity.network/blog/prelaunch-architectural-changes/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="DEX Pre-Launch Architectural Changes">
+  <meta name="twitter:description" content="It has been 21 months since then initial announcement of the Acuity DEX. While the core concept of the atomic swap has remained the same during that time, the rest of the system has been re-designed many times. This can be see both from the blog posts below and from the GitHub activity.">
+  <meta name="twitter:site" content="@acuity_network">
+  <meta name="twitter:creator" content="@acuity_network">
+  
+  <meta property="og:title" content="DEX Pre-Launch Architectural Changes">
+  <meta property="og:description" content="It has been 21 months since then initial announcement of the Acuity DEX. While the core concept of the atomic swap has remained the same during that time, the rest of the system has been re-designed many times. This can be see both from the blog posts below and from the GitHub activity.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acuity.network/blog/prelaunch-architectural-changes/">
+
+  
+
+  <meta property="og:updated_time" content="">
+  <meta property="og:site_name" content="DEX Pre-Launch Architectural Changes">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "/blog/prelaunch-architectural-changes/"
+      },
+      "headline": "DEX Pre-Launch Architectural Changes",
+      "image": ,
+      "datePublished": "2022-09-17",
+      "dateModified": "",
+      "author": {
+        "@type": "Organization",
+        "name": "DEX Pre-Launch Architectural Changes"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DEX Pre-Launch Architectural Changes",
+        
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://acuity.network"
+        }
+        
+      },
+      "description": "It has been 21 months since then initial announcement of the Acuity DEX. While the core concept of the atomic swap has remained the same during that time, the rest of the system has been re-designed many times. This can be see both from the blog posts below and from the GitHub activity."
+    }
+    </script>
+  
+
+
+
+
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://acuity.network/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Blog",
+            "item": "https://acuity.network/blog/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Prelaunch Architectural Changes",
+            "item": "https://acuity.network/blog/prelaunch-architectural-changes/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+
+  
+  <meta name="theme-color" content="#111">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="https://acuity.network/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://acuity.network/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://acuity.network/favicon-16x16.png">
+  <link rel="manifest" href="https://acuity.network/site.webmanifest" crossorigin>
+
+
+  
+
+</head>
+
+  
+
+<body class="dark blog single">
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://acuity.network/">Acuity</a>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://twitter.com/bluedroplet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg><span class="ms-2 visually-hidden">Twitter</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/acuity-network"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+				
+				
+					
+						<li class="nav-item">
+							<a class="nav-link" href="https://acuity.network/docs/getting-started/introduction/">Docs</a>
+						</li>
+					
+						<li class="nav-item blog active">
+							<a class="nav-link" href="https://acuity.network/blog/">Blog</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-10 col-xxl-8">
+        <article>
+          <div class="blog-header">
+            <h1>DEX Pre-Launch Architectural Changes</h1>
+            
+
+
+<p><small>Posted September 17, 2022 by <a class="stretched-link position-relative" href="https://acuity.network/authors/jonathan-brown/">Jonathan Brown</a>&nbsp;&hyphen;&nbsp;<strong>5&nbsp;min read</strong></small></p>
+
+          </div>
+          
+          <p>It has been 21 months since then initial announcement of the Acuity DEX. While the core concept of the atomic swap has remained the same during that time, the rest of the system has been re-designed many times. This can be see both from the blog posts below and from the <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-solidity/commits/main">GitHub activity</a>.</p>
+<p>We are almost ready to launch the exchange on a handful of EVM chains (Ethereum, Arbitrum One, Arbitrum Nova, Optimism, Polygon, Avalanche) and Acuity. This will enable fully autonomous peer-to-peer exchange of any pair of the base coin of these chains and all ERC20 tokens on the EVM chains.</p>
+<p>The various forks of Ethereum (Classic, PoW and Fair) don't have publically accessible WSS endpoints, so we can't add them to the DEX yet.</p>
+<p>One of the key components that needs to be autonomous in order for an exchange to be fully decentralized is sell order discovery. Sellers want to sell up to a certain amount of a crypto that they have for another crypto at a certain price. Buyers want to find these sellers so they can trade with them. If they can't find a suitable seller they can switch to become a seller and wait for a buyer to come along.</p>
+<p>It is imperative that the order book is fully autonomous, otherwise you have to trust someone to run it and it can become a target for those who wish to manipulate or prevent access to the exchange. An earlier version of the DEX did have a centralized <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-offchain">order book indexer</a> written in Rust, but this was dropped from the architecture for this reason.</p>
+<p>A key function of the order book is to eliminate spam orders and to enable orders to be searched for and found effectively. The decentralized order book technique that had been implemented for launch was as follows:</p>
+<p>
+  <ul>
+    <li>Sellers stash the coins or tokens that they want to sell in a smart contract on the selling chain.</li>
+    <li>For each trading pair, the smart contract maintains a <a target="_blank" href="https://en.wikipedia.org/wiki/Linked_list#Singly_linked_list">singly linked list</a> of accounts in order of stash size.</li>
+    <li>Accounts that have stashed the most for the pair are at the top of the list. This means that spammers will by definition be at the bottom and can be excluded very easily.</li>
+    <li>The seller's intended sell price and maximum sell quantity (if less than the stash) are stored on the Acuity blockchain. This is to minimise the transaction fees for changing price &amp; quantity.</li>
+    <li>When a buyer wants to see a list of sell orders for a given pair, the appropriate smart contract on the selling chain is queried for the top stashes for the pair.</li>
+    <li>The price and max quantity is then looked up on Acuity. Other information such as trust relationship between traders, or whether the seller is a bot can also be queried at this time.</li>
+    <li>The buyer can optionally message the seller over IM such as Telegram.</li>
+    <li>To commence the trade the buyer sends a transaction to the buy chain to start the atomic swap process (not documented here).</li>
+  </ul>
+</p>
+<p>The whole process is demonstrated in <a target="_blank" href="https://www.youtube.com/watch?v=hfVbQ_59O6E">this video</a>. While this order book solution did work and could display sell orders for a pair instantaneously, it has a few issues:</p>
+<p>
+  <ul>
+    <li>It adds a lot of complexity for the seller - they need to stash the sell asset against the buy asset before creating the sell order.</li>
+    <li>If the seller changes their mind and want to sell the stash for something else they have to move it to a new stash. If they don't want to sell it any more they have to unstash.</li>
+    <li>All of this stashing and unstashing increases transaction fees for both the seller and the buyer, potentially by a lot for busy pairs.</li>
+    <li>Chains that do not have a VM (like Bitcoin) are completely excluded from the exchange.</li>
+  </ul>
+</p>
+<p>These issues are going to be resolved by massively simplifying the exchange before it is launched. Here's how it will work:</p>
+<p>
+  <ul>
+    <li>There's no stashing - sellers simply publish their sell orders on the Acuity blockchain. Sell orders are not indexed on-chain, therefore this is very cheap.</li>
+    <li>The app will maintain an off-chain index of orders for a given pair on an ongoing basis.</li>
+    <li>When the app starts monitoring a pair it will download all the sell orders for that pair from the Acuity blockchain, check on the selling chain that the sellers actually have what they are intending to sell, and index these orders.</li>
+    <li>The Acuity transactions that add / modify / remove sell orders publish events. These events are detected by the app and cause it to update its index on an ongoing basis.</li>
+    <li>This means sell orders can always be presented to the end user instantly.</li>
+  </ul>
+</p>
+<p>So the new UI will be incredibly simple! The seller creates sell orders on the Acuity chain. They just need to ensure that the total of all the orders does not add up to more than they have in their linked account on the selling chain.</p>
+<p>Because the atomic swap smart contracts now have the stash functionality <a target="_blank" href="https://github.com/acuity-social/acuity-atomic-swap-solidity/commit/b1f420f9cd7ea56ef6e49d624dfc8f4401e58ab8">ripped out</a> of them they are incredibly simple and gas-efficient. Creating a lock only writes to a single storage slot in the EVM and this is deleted when the lock is removed. Even on expensive chains like Ethereum the atomic swap will be extremely cheap.</p>
+<h2 id="road-to-launch"><a class="zola-anchor" href="#road-to-launch" aria-label="Anchor link for: road-to-launch">Road To Launch</a></h2>
+<p>
+  <ul>
+    <li>The EVM smart contracts for trading base coins and ERC20 tokens have had the stashing functionality removed and are essentially ready.</li>
+    <li>The Acuity Substrate pallets needs to be updated to the new architecture.</li>
+    <li>The Acuity blockchain needs to be upgraded to the new runtime.</li>
+    <li>The DEX app needs to be updated to the new architecture.</li>
+  </ul>
+</p>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+
+  <script type="text/javascript" src="https://acuity.network/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/js/search.js" defer></script>
+
+  
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://acuity.network/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://acuity.network/main.css">
+
+
+
+  
+  
+  
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+  
+
+
+	
+
+
+	
+
+<title>Using HD Bitcoin wallets with Drupal Coin Tools | Acuity</title>
+<meta name="description" content="Originally published on jonathanpatrick.me.">
+<link rel="canonical" href="https://acuity.network/blog/hd-wallets-drupal/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="Using HD Bitcoin wallets with Drupal Coin Tools">
+  <meta name="twitter:description" content="Originally published on jonathanpatrick.me.">
+  <meta name="twitter:site" content="@acuity_network">
+  <meta name="twitter:creator" content="@acuity_network">
+  
+  <meta property="og:title" content="Using HD Bitcoin wallets with Drupal Coin Tools">
+  <meta property="og:description" content="Originally published on jonathanpatrick.me.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acuity.network/blog/hd-wallets-drupal/">
+
+  
+
+  <meta property="og:updated_time" content="">
+  <meta property="og:site_name" content="Using HD Bitcoin wallets with Drupal Coin Tools">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "/blog/hd-wallets-drupal/"
+      },
+      "headline": "Using HD Bitcoin wallets with Drupal Coin Tools",
+      "image": ,
+      "datePublished": "2015-01-07",
+      "dateModified": "",
+      "author": {
+        "@type": "Organization",
+        "name": "Using HD Bitcoin wallets with Drupal Coin Tools"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Using HD Bitcoin wallets with Drupal Coin Tools",
+        
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://acuity.network"
+        }
+        
+      },
+      "description": "Originally published on jonathanpatrick.me."
+    }
+    </script>
+  
+
+
+
+
+
+<script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://acuity.network/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Blog",
+            "item": "https://acuity.network/blog/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Hd Wallets Drupal",
+            "item": "https://acuity.network/blog/hd-wallets-drupal/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+
+  
+  <meta name="theme-color" content="#111">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="https://acuity.network/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://acuity.network/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://acuity.network/favicon-16x16.png">
+  <link rel="manifest" href="https://acuity.network/site.webmanifest" crossorigin>
+
+
+  
+
+</head>
+
+  
+
+<body class="dark blog single">
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://acuity.network/">Acuity</a>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://twitter.com/bluedroplet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg><span class="ms-2 visually-hidden">Twitter</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/acuity-network"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+				
+				
+					
+						<li class="nav-item">
+							<a class="nav-link" href="https://acuity.network/docs/getting-started/introduction/">Docs</a>
+						</li>
+					
+						<li class="nav-item blog active">
+							<a class="nav-link" href="https://acuity.network/blog/">Blog</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-10 col-xxl-8">
+        <article>
+          <div class="blog-header">
+            <h1>Using HD Bitcoin wallets with Drupal Coin Tools</h1>
+            
+
+
+<p><small>Posted January  7, 2015 by <a class="stretched-link position-relative" href="https://acuity.network/authors/jonathan-brown/">Jonathan Brown</a>&nbsp;&hyphen;&nbsp;<strong>8&nbsp;min read</strong></small></p>
+
+          </div>
+          
+          <p>Retrieved from the <a rel="external" href="https://web.archive.org/web/20181114005052/http://jonathanpatrick.me/blog/hd-wallets-drupal">Wayback Machine</a>.</p>
+<p>Each <a href="https://web.archive.org/web/20181114005052/https://www.drupal.org/project/cointools" target="_blank">Coin Tools</a> payment needs its own Bitcoin address. This is necessary so that it is clear whether or not the payment has been completed. It is also important for preserving anonymity.</p></p>
+<p>In order to participate in the Bitcoin network, a <a href="https://web.archive.org/web/20181114005052/http://drupal.com/" target="_blank">Drupal</a> website must talk to a Bitcoin node. Currently Coin Tools utilises the reference implementation, <a href="https://web.archive.org/web/20181114005052/https://bitcoin.org/en/download" target="_blank">bitcoind</a>.</p>
+<p>bitcoind has wallet functionality built in. In fact, it was originally released as a desktop wallet for Microsoft Windows. By default, bitcoind will pre-generate a pool of 100 pairs of addresses and corresponding private keys. This pool will be increased as necessary.</p>
+<p>This presents a number of problems. If data-loss were to occur on the server, the private keys could be unrecoverable and therefore the funds stored on the addresses would be unspendable. If a hacker gains access to the server they could copy the keys and steal the funds. The private keys can be encrypted, but the password is exposed on the server when generating new keys and spending funds.</p>
+<p>To solve these problems, key pairs could be pre-generated in a secure environment and then the public addresses uploaded to the server.</p>
+<p>Logistically this is challenging. A much more robust solution to this problem is to use Hierarchical Deterministic Wallets as described in <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank">BIP 32</a> (with draft extensions in BIPs <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0043.mediawiki" target="_blank">43</a>, <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki" target="_blank">44</a> &amp; <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0045.mediawiki" target="_blank">45</a>).</p>
+<p>HD wallets are composed of a tree of pairs of <b>extended</b> public (xpub) and <b>extended</b> private (xprv) keys derived from a single seed or mnemonic sentence. An xprv can generate its child xpubs and child xprvs. An xpub can only generate its child xpubs. Any <b>extended</b> key can be converted into it's <b>non-extended</b> variant that cannot generate children.</p>
+<p>A <b>non-extended</b> public key can be converted into a payment address. A <b>non-extended</b> private key can be used to spend funds that are held on the payment address it is associated with.</p>
+<p>An example <b>extended</b> public key is:</p>
+<pre><code>xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8
+</code></pre>
+<p>An example <b>extended</b> private key is:</p>
+<pre><code>xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi
+</code></pre>
+<p>Extended key pairs are also considered to be either <b>hardened</b> or <b>non-hardened</b>. One of the properties of <b>extended</b> keys is that if an attacker knows a <b>non-hardened</b> private key and the parent xpub, they are able to determine the parent xprv.</p>
+<p>In situations where private keys are to be distributed, for example within a company, <b>hardened</b> derivation must be used to prevent other private keys at the same level from being determined.</p>
+<p>A further property of <b>extended</b> keys is that xpubs are not capable of generating <b>hardened</b> child public keys at all. This is fine because in an untrusted environment (with only a <b>non-hardened</b> xpub) no private keys will be present.</p>
+<p>Payment addresses in an HD wallet can be considered to be either <b>internal</b> or <b>external</b>. <b>External</b> addresses are used when funds are being paid into an account from outside the wallet. <b>Internal</b> addresses are used as <a href="https://web.archive.org/web/20181114005052/https://bitcoin.stackexchange.com/questions/1629/why-does-bitcoin-send-the-change-to-a-different-address" target="_blank">change addresses</a>.</p>
+<p>The default wallet layout is shown below:</p>
+<p><img src="/blog/derivation.png" width="764" height="467" style="width: 100%; height: auto;"></p>
+<p>HD wallets have many use-cases and BIP 32 identifies <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki#use-cases" target="_blank">several</a>.</p>
+<p>"Unsecure money receiver" is the use-case to solve the problem described in this blog post.</p>
+<p>The idea is to maintain an HD wallet in a secure environment. An account would be created in this wallet for the purpose of receiving payments in a specific Coin Tools payment type. The xpub for <b>external</b> addresses from this account would then be exported and added to the configuration of the payment type within Drupal.</p>
+<p>Despite the obvious complexity of HD wallets, the concept of creating an account for a specific person, organisation or reason and exporting the xpub is actually very simple. The key point is that only one authority should be making payments into an specific xpub, otherwise addresses would be used multiple times. Scanning for unused addresses would not be an effective strategy to prevent this. <a href="https://web.archive.org/web/20181114005052/https://bitcoin.stackexchange.com/questions/20701/what-is-a-stealth-address" target="_blank">Stealth addresses</a> could become a solution for allocation of payment addresses without an authority.</p>
+<p>Coin Tools can "interrogate" the provided xpub. The results of this process will be displayed, including the first four addresses that can be generated from the xpub and the <b>relative</b> path of the next address Coin Tools will generate:</p>
+<p><img src="/blog/xpub-ui.png" width="1155" height="1187" style="width: 100%; height: auto;"></p>
+<p>Every key pair in the wallet has a path specifying the indexes at each level in the hierarchy, for example M/44'/0'/0'/0/3. <b>Absolute</b> paths have either an m or M as their first component. <b>Relative</b> paths have an index as their first component. In the example above we can see that the xpub has a depth of 3, so <b>relative</b> paths start with describing the index at depth 4.</p>
+<p>A <b>'</b> or <b><sub>H</sub></b> character after an index in the path indicates that the index is actually i+2<sup>31</sup>. This means that keys at this level have <b>hardened</b> derivation.</p>
+<p>According to <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0043.mediawiki" target="_blank">BIP 43</a> (draft), the index at level 1 should be the <b>hardened</b> index of the BIP that describes the layout of the hierarchy beneath it. In the example above it is 44, meaning that it is using the layout from <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki" target="_blank">BIP 44</a> instead of the default one from <a href="https://web.archive.org/web/20181114005052/https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank">BIP 32</a>.</p>
+<p>Despite the fact that many wallets are now HD, support for exporting account xpubs is currently quite low. However, some HD wallets that do not allow xpubs to be exported for regular accounts will allow xpubs to be exported from <a href="https://web.archive.org/web/20181114005052/http://bitcoinmagazine.com/11108/multisig-future-bitcoin/" target="_blank">multisig</a> accounts, for example <a href="https://web.archive.org/web/20181114005052/https://coinkite.com/fr/fce4276q" target="_blank">Coinkite</a>. In the future Coin Tools will support generation of addresses from multisig xpubs.</p>
+<p>The only wallets that I know of that will export an xpub from a non-multisig account are <a href="https://web.archive.org/web/20181114005052/https://play.google.com/store/apps/details?id=com.bonsai.wallet32" target="_blank">Wallet32</a> and <a href="https://web.archive.org/web/20181114005052/https://electrum.org/" target="_blank">Electrum</a>.</p>
+<p>Both these wallets export xpubs that allow derivation of both the <b>external</b> (0/i) and <b>internal</b> (1/i) addresses. This is useful for watching an account balance but means that an entity making the payments into the account has greater ability to spy on subsequent transactions than would otherwise be possible. Coin Tools is currently hard coded to use the relative path 0/i. This will need to be made configurable as Coinkite xpubs do not need any prefix on the index.</p>
+<p>It is essential that the addresses generated by Coin Tools match those generated by the wallet otherwise the account will not receive the payments. The xpub in the previous screenshot was exported from a Wallet32 account. In the following screenshot we can see that the addresses displayed in Wallet32 are the same as those generated by Coin Tools:</p>
+<p><img src="/blog/wallet32.png" width="270" height="244"></p>
+<p>In theory when an xpub is imported the addresses should be scanned to make sure the xpub has not been used before. However, bitcoind does not maintain the correct indexes to be able to quickly list transactions for arbitrary addresses. When Coin Tools needs to receive a payment on an address from an xpub, it adds it as a watch-only address using the "importaddress" bitcoind command. The "rescan" parameter is set to false which means that transactions that happened before the address was added are not detectable. If this parameter is set to true it can take many minutes even on an SSD to import each address.</p>
+<p>Coin Tools uses the Drupal <a href="https://web.archive.org/web/20181114005052/https://www.drupal.org/node/1787278" target="_blank">State API</a> to maintain the next index for each xpub. If there are more unreceived payments in a row than the <a href="https://web.archive.org/web/20181114005052/https://electrum.org/faq.html#gap-limit" target="_blank">gap limit</a> of the wallet software, the wallet will loose track of later payments. To avoid this happening, payments that expire should maybe have their addresses put in a pool for re-use. However this may cause a problem if someone records the payment address and then satisfies the payment at a later time after it has expired.</p>
+<p>Of course, if a hacker gained access to the web server they could change an xpub to their own. This would mean that until the problem was detected and the service shut down the hacker would be receiving the funds instead of the intended recipient. While damaging, this would be nowhere near as bad as the total loss of a hot wallet.</p>
+<p>In order to facilitate handling of HD wallets, Coin Tools was converted to use the <a href="https://web.archive.org/web/20181114005052/https://github.com/Bit-Wasp/bitcoin-lib-php" target="_blank">BitWasp PHP Bitcoin library</a> instead of <a href="https://web.archive.org/web/20181114005052/https://github.com/mikegogulski/bitcoin-php" target="_blank">Gogulski</a>.</p>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+
+  <script type="text/javascript" src="https://acuity.network/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://acuity.network/js/search.js" defer></script>
+
+  
+</body>
+</html>
