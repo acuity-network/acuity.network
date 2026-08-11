@@ -1,7 +1,7 @@
-{% macro javascript() %}
-{% if config.build_search_index and config.search.index_format == "elasticlunr_javascript" %}
+{% component js.javascript(config = null, lang = null) %}
+{% if config?.build_search_index and config?.search?.index_format == "elasticlunr_javascript" %}
   <script type="text/javascript" src="{{ get_url(path="plugins/elasticlunr.min.js") | safe }}" defer></script>
   <script type="text/javascript" src="{{ get_url(path="search_index." ~ lang ~ ".js") | safe }}" defer></script>
   <script type="text/javascript" src="{{ get_url(path="js/search.js") | safe }}" defer></script>
 {% endif %}
-{% endmacro %}
+{% endcomponent js.javascript %}

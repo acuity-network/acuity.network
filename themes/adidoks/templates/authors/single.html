@@ -1,7 +1,7 @@
 {% extends "page.html" %}
 
 {% block seo %}
-  {% set author_name_in_url = term.permalink | trim_end_matches(pat="/") | split(pat="/") | last %}
+  {% set author_name_in_url = term.permalink | trim_end(pat="/") | split(pat="/") | last %}
   {% set section = get_section(path="authors/_index.md") %}
   
   {% if section.extra.author_pages[author_name_in_url] %}
@@ -32,11 +32,11 @@
     {% set description = config.description %}
   {% endif %}
   
-  {{ macros_head::seo(title=title, title_addition=title_addition, description=description) }}
+  {{<head.seo title={title} title_addition={title_addition} description={description} config={config} current_url={current_url} current_path={current_path} />}}
 {% endblock seo %}
 
 {% block body %}
-  {% if page.extra.class %}
+  {% if page and page.extra.class %}
     {% set page_class = page.extra.class %}
   {% else %}
     {% set page_class = "contributors list" %}
@@ -57,7 +57,7 @@
 						    <div class="card-body">
 							    <h2 class="h3"><a class="stretched-link text-body" href="{{ page.permalink }}">{{ page.title }}</a></h2>
 								    {% if page.extra.lead %}<p>{{ page.extra.lead | safe }}</p>{% elif page.description %}<p>{{ page.description | safe }}</p>{% endif %}
-                    {{ macros_publish::page_publish_metadata(page=page) }}
+                    {{<publish.metadata page={page} config={config} />}}
 					    	</div>
 					    </div>
 				    {% endfor %}

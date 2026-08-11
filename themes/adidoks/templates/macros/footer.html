@@ -1,17 +1,17 @@
-{% macro footer() %}
+{% component footer.footer(config = null) %}
 <footer class="footer text-muted">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-8 order-last order-lg-first">
 				<ul class="list-inline">
-					{% if config.extra.footer and config.extra.footer.info %}
-					<li class="list-inline-item">{{ config.extra.footer.info | default(value="Powered by Zola") | safe }}</li>
+					{% if config?.extra?.footer?.info %}
+					<li class="list-inline-item">{{ config.extra.footer.info | safe }}</li>
 					{% endif %}
 				</ul>
 			</div>
 			<div class="col-lg-8 order-first order-lg-last text-lg-end">
 				<ul class="list-inline">
-					{% if config.extra.footer and config.extra.footer.nav %}
+					{% if config?.extra?.footer?.nav %}
 					{% for val in config.extra.footer.nav %}
 					<li class="list-inline-item"><a href="{{ get_url(path=val.url, trailing_slash=true) | safe }}">{{ val.name
 							}}</a></li>
@@ -22,4 +22,4 @@
 		</div>
 	</div>
 </footer>
-{% endmacro %}
+{% endcomponent footer.footer %}

@@ -1,12 +1,12 @@
-{% macro header(current_section) %}
+{% component header.header(current_section = "/", config = null, lang = null) %}
 <div class="header-bar fixed-top"></div>
 <header class="navbar fixed-top navbar-expand-md navbar-light">
 	<div class="container">
 		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
 		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
-		<a class="navbar-brand order-1 order-md-0 me-auto" href="{{ config.base_url | safe }}">{{ config.title | default(value="Acuity Index") }}</a>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="{{ config?.base_url | safe }}">{% if config?.title %}{{ config.title }}{% else %}Acuity Index{% endif %}</a>
 		<ul class="navbar-nav fork-me order-3 order-md-5">
-			{% if config.extra.menu.social %}
+			{% if config?.extra?.menu?.social %}
 				{% for val in config.extra.menu.social %}
 					<li class="nav-item">
 						<a class="nav-link" href="{{ val.url | safe }}">{{ val.pre | safe }}<span class="ms-2 visually-hidden">{{ val.name }}</span></a>
@@ -23,19 +23,15 @@
 		</ul>
 		<div class="collapse navbar-collapse order-4 order-md-1">
 			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
-				{% if lang == config.default_language %}
-					{% set rootsectionpath = "_index.md" %}
-				{% else %}
-					{% set rootsectionpath = "_index." ~ lang ~ ".md" %}
-				{% endif %}
-				{% set mainsec = get_section(path=rootsectionpath) %}
-				{% if mainsec.extra.menu.main %}
+				{% if lang %}{% set nav_lang = lang %}{% elif config?.default_language %}{% set nav_lang = config.default_language %}{% else %}{% set nav_lang = "en" %}{% endif %}
+				{% set mainsec = get_section(path="_index.md", lang=nav_lang) %}
+				{% if mainsec.extra?.menu?.main %}
 					{% for val in mainsec.extra.menu.main %}
 						<li class="nav-item{% if current_section == val.section %} {{ current_section }} active{% endif %}">
 							<a class="nav-link" href="{{ get_url(path=val.url, trailing_slash=true) | safe }}">{{ val.name }}</a>
 						</li>
 					{% endfor %}
-				{% elif config.extra.menu.main %}
+				{% elif config?.extra?.menu?.main %}
 					{% for val in config.extra.menu.main %}
 						<li class="nav-item{% if current_section == val.section %} {{ current_section }} active{% endif %}">
 							<a class="nav-link" href="{{ get_url(path=val.url, trailing_slash=true) | safe }}">{{ val.name }}</a>
@@ -51,7 +47,7 @@
 				{% endif %}
 			</ul>
 			<div class="break order-6 d-md-none"></div>
-			{% if config.build_search_index and config.search.index_format == "elasticlunr_javascript" %}
+			{% if config?.build_search_index and config?.search?.index_format == "elasticlunr_javascript" %}
 				<form class="navbar-form flex-grow-1 order-7 order-md-3">
 					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
 						aria-label="Search docs..." autocomplete="off">
@@ -61,4 +57,4 @@
 		</div>
 	</div>
 </header>
-{% endmacro %}
+{% endcomponent header.header %}

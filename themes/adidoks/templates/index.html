@@ -19,7 +19,7 @@
   
   {% set description = config.description %}
   
-  {{ macros_head::seo(title=title, title_addition=title_addition, description=description, is_home=true) }}
+  {{<head.seo title={title} title_addition={title_addition} description={description} is_home={true} section={section} config={config} current_url={current_url} current_path={current_path} />}}
 {% endblock seo %}
 
 {% block content %}

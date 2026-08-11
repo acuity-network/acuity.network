@@ -18,13 +18,13 @@
     {% set title = config.title %}
   {% endif %}
   
-  {% if page.description %}
+  {% if page and page.description %}
     {% set description = section.description %}
   {% else %}
     {% set description = config.description %}
   {% endif %}
   
-  {{ macros_head::seo(title=title, title_addition=title_addition, description=description) }}
+  {{<head.seo title={title} title_addition={title_addition} description={description} section={section} config={config} current_url={current_url} current_path={current_path} />}}
 {% endblock seo %}
 
 {% block body %}
