@@ -1,3 +1,13 @@
-public
-themes/adidoks/node_modules/
-themes/adidoks/bun.lock
+# Zola dev-server output (deploy output goes to docs/ which is committed)
+/public/
+
+# Node / pnpm dependencies
+/node_modules/
+/themes/adidoks/node_modules/
+
+# Package-manager artifacts we do not use
+/package-lock.json
+
+# OS/editor junk
+.DS_Store
+Thumbs.db

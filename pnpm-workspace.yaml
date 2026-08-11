@@ -1,0 +1,5 @@
+# pnpm workspace: the AdiDoks theme owns the Bootstrap dependency used by its
+# Sass, so `pnpm install` at the repo root installs it into
+# themes/adidoks/node_modules (where the theme's main.scss imports it from).
+packages:
+  - themes/adidoks
